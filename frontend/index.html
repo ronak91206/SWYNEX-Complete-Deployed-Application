@@ -1,17 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyNotes</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyNotes - Notes Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <main class="welcome">
-    <h1>MyNotes</h1>
-    <p>Your notes, organized in one place.</p>
-    <p class="status">Starter repository for Internship Task 1. Application screens and API integration are planned for later tasks.</p>
-  </main>
-  <script src="js/app.js"></script>
+
+    <!-- Login Page -->
+    <section id="loginPage" class="auth-page">
+
+        <div class="auth-banner">
+            <div class="brand-logo">
+                <img src="images/mynotes-logo.png" alt="MyNotes Logo">
+                <h1>My<span>Notes</span></h1>
+                <p>Capture • Organize • Achieve</p>
+            </div>
+
+            <div class="banner-illustration">
+                <img src="images/mynotes_login_illustration_3d_laptop.jpeg" alt="Login Illustration">
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <p>Login to your account</p>
+
+                <div id="loginMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" id="loginBtn" class="primary-btn">
+                    Login
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Create New Account</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- Registration Page -->
+    <section id="registerPage" class="auth-page hidden">
+
+        <div class="auth-banner">
+            <div class="brand-logo">
+                <img src="images/mynotes-logo.png" alt="MyNotes Logo">
+                <h1>My<span>Notes</span></h1>
+                <p>Start Your Note Journey</p>
+            </div>
+
+            <div class="banner-illustration">
+                <img src="images/mynotes_register_illustration_3d_checklist.jpeg" alt="Registration Illustration">
+            </div>
+        </div>
+
+        <div class="auth-form-container">
+            <form id="registerForm" class="auth-form">
+                <h2>Create Account</h2>
+                <p>Join MyNotes today</p>
+
+                <div id="registerMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Minimum 8 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" id="registerBtn" class="primary-btn">
+                    Register
+                </button>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- Dashboard -->
+    <section id="dashboardPage" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="images/mynotes-logo.png" alt="MyNotes Logo">
+                <p>My<span>Notes</span></p>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="profile">
+                    <div class="profile-avatar">R</div>
+                    <div>
+                        <strong id="profileName">User</strong>
+                        <small id="profileEmail">user@email.com</small>
+                    </div>
+                </div>
+
+
+
+                <button id="logoutBtn" class="logout-btn">
+                    ↪ Logout
+                </button>
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <input type="search" id="searchNotes" placeholder="Search notes...">
+
+                <div class="topbar-actions">
+                    <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☾</button>
+                    <div class="user-avatar" id="userAvatar">M</div>
+                </div>
+            </header>
+
+
+            <section class="notes-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Notes</h2>
+                        <p>Organize your thoughts and ideas</p>
+                    </div>
+
+                    <button id="addNoteBtn" class="primary-btn">
+                        + Add Note
+                    </button>
+                </div>
+
+
+                <div class="stats-grid">
+                    <div class="stat-card purple">
+                        <span>▤</span>
+                        <div>
+                            <p>Total Notes</p>
+                            <h3 id="totalNotes">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="stat-card blue">
+                        <span>▦</span>
+                        <div>
+                            <p>Categories</p>
+                            <h3 id="totalCategories">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="loadingState" class="loading hidden">
+                    Loading your notes...
+                </div>
+
+                <div id="errorState" class="message error hidden"></div>
+
+                <div id="emptyState" class="empty-state hidden">
+                    <div>📒</div>
+                    <h3>No Notes Yet</h3>
+                    <p>Create your first note to get started.</p>
+                </div>
+
+                <div id="notesContainer" class="notes-grid"></div>
+
+            </section>
+        </main>
+    </section>
+
+
+    <!-- Add / Edit Note Modal -->
+    <div id="noteModal" class="modal hidden">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Note</h2>
+                <button id="closeModal" class="close-btn" aria-label="Close">×</button>
+            </div>
+
+            <form id="noteForm">
+
+                <div id="noteMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="noteTitle">Title *</label>
+                    <input type="text" id="noteTitle" placeholder="Enter note title..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteContent">Content *</label>
+                    <textarea id="noteContent" placeholder="Write your note here..." rows="5" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteCategory">Category</label>
+                    <select id="noteCategory">
+                        <option value="General">General</option>
+                        <option value="Work">Work</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Study">Study</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelNote" class="secondary-btn">Cancel</button>
+
+                    <button type="submit" id="saveNoteBtn" class="primary-btn">Create Note</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Toast Message -->
+    <div id="toastMessage" class="toast hidden"></div>
+
+
+    <script src="js/app.js"></script>
 </body>
+
 </html>

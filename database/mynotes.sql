@@ -26,3 +26,4 @@ CREATE TABLE IF NOT EXISTS notes (
       ON DELETE CASCADE,
     INDEX idx_notes_user_updated (user_id, updated_at)
 ) ENGINE=InnoDB;
+
