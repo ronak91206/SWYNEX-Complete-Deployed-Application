@@ -1,84 +1,160 @@
 # MyNotes – Notes Management Application
 
-MyNotes is a web-based Notes Management Application that allows users to register, log in, and manage their personal notes.
+MyNotes is a web-based Notes Management Application that allows users to create, view, edit, delete, and manage their personal notes. It includes user registration and login functionality with a responsive interface that works across desktop, tablet, and mobile devices.
 
-## Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-- PHP
-- MySQL
-- XAMPP
-- Thunder Client
-
-## Main Features
+## Features
 
 - User Registration
 - User Login
-- Create Notes
-- View Notes
-- Update Notes
+- Create New Notes
+- View All Notes
+- Edit Existing Notes
 - Delete Notes
-- Input Validation
-- Password Hashing
+- Organize Notes by Category
+- Search Notes
+- Dashboard with Notes Statistics
+- Loading and Error States
+- Responsive Design for Mobile, Tablet, and Desktop
+- MySQL Database Integration
+
+## Technologies Used
+
+**Frontend**
+- HTML
+- CSS
+- JavaScript
+
+**Backend**
+- PHP
+- MySQLi (Procedural)
+
+**Database**
+- MySQL
+- phpMyAdmin
+
+**Development Tools**
+- Visual Studio Code
+- XAMPP
+- Thunder Client
+- GitHub
 
 ## Project Structure
 
 ```text
 mynotes-notes-management/
+│
 ├── frontend/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── app.js
+│   ├── images/
+│   └── index.html
+│
 ├── backend/
-│   ├── config/
-│   │   └── database.example.php
-│   └── api/
-│       ├── auth/
-│       │   ├── register.php
-│       │   └── login.php
-│       └── notes/
-│           ├── create.php
-│           ├── read.php
-│           ├── update.php
-│           └── delete.php
+│   ├── api/
+│   │   ├── auth/
+│   │   │   ├── register.php
+│   │   │   └── login.php
+│   │   │
+│   │   └── notes/
+│   │       ├── create.php
+│   │       ├── read.php
+│   │       ├── update.php
+│   │       └── delete.php
+│   │
+│   └── config/
+│       └── database.example.php
+│
 ├── database/
 │   └── mynotes.sql
+│
 ├── docs/
+│   └── architecture.md
+│
 ├── .gitignore
 └── README.md
-
 ```
 
-## Backend API Endpoints
+## Installation and Setup
+
+Follow these steps to run MyNotes on your local computer.
+
+### 1. Install XAMPP
+
+Download and install XAMPP. Start Apache and MySQL from the XAMPP Control Panel.
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/ronak91206/mynotes-notes-management.git
+```
+
+### 3. Move the Project
+
+Place the project folder inside the XAMPP `htdocs` directory.
+
+```text
+C:\xampp\htdocs\mynotes-notes-management
+```
+
+### 4. Create the Database
+
+1. Open phpMyAdmin: `http://localhost/phpmyadmin`
+2. Import the `database/mynotes.sql` file.
+3. The MyNotes database and its tables will be created.
+
+### 5. Configure Database Connection
+
+1. Open `backend/config/`.
+2. Create a copy of `database.example.php`.
+3. Rename the copied file to `database.php`.
+4. Update the database host, username, password, and database name according to your XAMPP configuration.
+
+**Note:** Keep `database.php` private. Do not upload it to GitHub.
+
+### 6. Run the Application
+
+Open the following URL in your browser:
+
+```text
+http://localhost/mynotes-notes-management/frontend/
+```
+
+Register an account and log in to start managing your notes.
+
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | api/auth/register.php | Register user |
-| POST | api/auth/login.php | Login user |
-| POST | api/notes/create.php | Create note |
-| GET | api/notes/read.php | View notes |
-| POST | api/notes/update.php | Update note |
-| POST | api/notes/delete.php | Delete note |
+| POST | `backend/api/auth/register.php` | Register a new user |
+| POST | `backend/api/auth/login.php` | User login |
+| POST | `backend/api/notes/create.php` | Create a note |
+| GET | `backend/api/notes/read.php` | Retrieve notes |
+| POST | `backend/api/notes/update.php` | Update a note |
+| POST | `backend/api/notes/delete.php` | Delete a note |
 
-## Database Setup
+## Application Screens
 
-1. Install XAMPP.
-2. Start Apache and MySQL.
-3. Open phpMyAdmin.
-4. Create a database named `mynotes`.
-5. Import `database/mynotes.sql`.
-6. Copy `backend/config/database.example.php` to `backend/config/database.php`.
-7. Configure your local database credentials.
-
-## API Testing
-
-The backend APIs are tested using Thunder Client in Visual Studio Code.
+- Login Page
+- Registration Page
+- Notes Dashboard
+- Add Note Modal
+- Edit Note Modal
 
 ## Project Status
 
-Task 2: Backend API and Database Development.
+**Completed**
 
-## Developer
+The project includes frontend development, backend API development, database integration, frontend and backend integration, CRUD operations, and responsive UI design.
 
-Ronak Kumar
+## Author
 
-GitHub: https://github.com/ronak91206
+**Ronak Kumar**
+
+- GitHub: [ronak91206](https://github.com/ronak91206)
+- LinkedIn: [Ronak Kumar](https://www.linkedin.com/in/ronak-kumar-aba334255)
+
+---
+
+*MyNotes – Notes Management Application | Developed as a Web Development Project.*
