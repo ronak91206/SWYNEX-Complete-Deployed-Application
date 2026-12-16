@@ -1,6 +1,15 @@
-# MyNotes – Notes Management Application
+# SWYNEX Complete Deployed Application
 
-MyNotes is a web-based Notes Management Application that allows users to create, view, edit, delete, and manage their personal notes. It includes user registration and login functionality with a responsive interface that works across desktop, tablet, and mobile devices.
+### MyNotes – Notes Management Application
+
+MyNotes is a web-based Notes Management Application developed as part of the SWYNEX internship project. It allows users to register, log in, create, view, edit, delete, and manage their personal notes.
+
+The application includes a responsive interface that works across desktop, tablet, and mobile devices.
+
+## Project Links
+
+- **GitHub Repository:** https://github.com/ronak91206/SWYNEX-Complete-Deployed-Application
+- **Live Website:** Coming Soon
 
 ## Features
 
@@ -27,9 +36,13 @@ MyNotes is a web-based Notes Management Application that allows users to create,
 **Backend**
 - PHP
 - MySQLi (Procedural)
+- REST-style PHP APIs
+- JSON
+- Fetch API
 
 **Database**
 - MySQL
+- SQL
 - phpMyAdmin
 
 **Development Tools**
@@ -41,7 +54,7 @@ MyNotes is a web-based Notes Management Application that allows users to create,
 ## Project Structure
 
 ```text
-mynotes-notes-management/
+SWYNEX-Complete-Deployed-Application/
 │
 ├── frontend/
 │   ├── css/
@@ -72,6 +85,13 @@ mynotes-notes-management/
 ├── docs/
 │   └── architecture.md
 │
+├── screenshots/
+│   ├── login.png
+│   ├── register.png
+│   ├── dashboard.png
+│   ├── create.png
+│   └── edit.png
+│
 ├── .gitignore
 └── README.md
 ```
@@ -87,7 +107,7 @@ Download and install XAMPP. Start Apache and MySQL from the XAMPP Control Panel.
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/ronak91206/mynotes-notes-management.git
+git clone https://github.com/ronak91206/SWYNEX-Complete-Deployed-Application.git
 ```
 
 ### 3. Move the Project
@@ -95,7 +115,7 @@ git clone https://github.com/ronak91206/mynotes-notes-management.git
 Place the project folder inside the XAMPP `htdocs` directory.
 
 ```text
-C:\xampp\htdocs\mynotes-notes-management
+C:\xampp\htdocs\SWYNEX-Complete-Deployed-Application
 ```
 
 ### 4. Create the Database
@@ -118,7 +138,7 @@ C:\xampp\htdocs\mynotes-notes-management
 Open the following URL in your browser:
 
 ```text
-http://localhost/mynotes-notes-management/frontend/
+http://localhost/SWYNEX-Complete-Deployed-Application/frontend/
 ```
 
 Register an account and log in to start managing your notes.
@@ -134,17 +154,27 @@ Register an account and log in to start managing your notes.
 | POST | `backend/api/notes/update.php` | Update a note |
 | POST | `backend/api/notes/delete.php` | Delete a note |
 
-## Application Screens
+## Application Screenshots
 
-- Login Page
-- Registration Page
-- Notes Dashboard
-- Add Note Modal
-- Edit Note Modal
+### 1. Login Page
+![MyNotes Login](screenshots/login.png)
+
+### 2. Registration Page
+![MyNotes Registration](screenshots/register.png)
+
+### 3. Dashboard
+![MyNotes Dashboard](screenshots/dashboard.png)
+
+### 4. Create Note
+![MyNotes Create Note](screenshots/create.png)
+
+### 5. Edit Note
+![MyNotes Edit Note](screenshots/edit.png)
+
 
 ## Project Status
 
-**Completed**
+**Development Completed**
 
 The project includes frontend development, backend API development, database integration, frontend and backend integration, CRUD operations, and responsive UI design.
 
@@ -157,4 +187,4 @@ The project includes frontend development, backend API development, database int
 
 ---
 
-*MyNotes – Notes Management Application | Developed as a Web Development Project.*
+*SWYNEX Complete Deployed Application | MyNotes – Notes Management Application*
