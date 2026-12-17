@@ -9,7 +9,7 @@ The application includes a responsive interface that works across desktop, table
 ## Project Links
 
 - **GitHub Repository:** https://github.com/ronak91206/SWYNEX-Complete-Deployed-Application
-- **Live Website:** Coming Soon
+- **Live Website:** https://mynotes-ronak.42web.io/
 
 ## Features
 
