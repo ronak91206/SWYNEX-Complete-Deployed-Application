@@ -158,18 +158,23 @@ Register an account and log in to start managing your notes.
 
 ### 1. Login Page
 ![MyNotes Login](screenshots/login.png)
+screenshots/login.png
 
 ### 2. Registration Page
 ![MyNotes Registration](screenshots/register.png)
+screenshots/register.png
 
 ### 3. Dashboard
 ![MyNotes Dashboard](screenshots/dashboard.png)
+screenshots/dashboard.png
 
 ### 4. Create Note
 ![MyNotes Create Note](screenshots/create.png)
+screenshots/create.png
 
 ### 5. Edit Note
 ![MyNotes Edit Note](screenshots/edit.png)
+screenshots/edit.png
 
 
 ## Project Status
